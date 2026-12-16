@@ -1,0 +1,18 @@
+# MSC Part Expansion 0.3.0 — Asset Validation
+
+Parts: 8
+Materials used: 12
+
+- performance_air_filter: 10800 vertices, 2874 faces, 7 materials
+- alternator_assembly: 40856 vertices, 10338 faces, 8 materials
+- oil_cooler: 7280 vertices, 1852 faces, 7 materials
+- coilover_suspension: 27512 vertices, 7010 faces, 6 materials
+- stainless_exhaust_header: 7936 vertices, 2036 faces, 3 materials
+- performance_radiator: 9064 vertices, 2322 faces, 5 materials
+- performance_battery: 6200 vertices, 1590 faces, 7 materials
+- ventilated_brake_assembly: 7672 vertices, 2034 faces, 7 materials
+
+Texture maps checked: 60
+Errors: 0
+
+Structural asset validation passed. This does not compile or launch the game mod.

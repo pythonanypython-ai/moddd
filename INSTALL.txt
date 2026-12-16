@@ -1,0 +1,17 @@
+MSC Part Expansion v0.3.0 — Installation
+
+Build first on Windows:
+1. Install Visual Studio 2022 / Build Tools with .NET desktop build tools.
+2. Make sure My Summer Car and MSCLoader are installed.
+3. Run Build.bat and provide the game folder and MSCLoader reference folder when prompted.
+4. The build creates MSCPartExpansion_v0.3.0_Install.zip.
+5. Extract that ZIP into your selected MSCLoader Mods folder.
+
+In game:
+F6 = spawn next part
+F7 = spawn all eight parts
+
+This version adds physical pickable objects. It does NOT yet bolt components onto the Satsuma or alter the original engine/vehicle simulation.
+UnityEngine.dll and MSCLoader.dll are intentionally not redistributed; the build uses the user's local installation copies.
+
+Build reference note: the core MSCLoader.dll is usually in <game>\mysummercar_Data\Managed. Mods\References is a separate folder used by MSCLoader for extra mod dependencies; it may not contain the core loader DLL.

@@ -1,0 +1,31 @@
+MSC Part Expansion 0.3.0 — Build status
+
+Asset validation: PASSED
+- 8 OBJ part models checked
+- 12 material sets checked
+- 60 PNG texture maps checked at 1024 x 1024
+- 0 missing material maps
+- 0 invalid OBJ face indices
+
+C# compilation: NOT RUN
+Reason: this runtime has no dotnet, csc, mcs, mono, MSBuild, or PowerShell installation.
+
+Game compatibility test: NOT RUN
+Reason: this runtime does not contain the user's My Summer Car installation, UnityEngine.dll, or MSCLoader.dll.
+
+The included Build.bat / Build-Windows.ps1 compile against the user's local game and MSCLoader reference assemblies. No placeholder or fake DLL is included.
+
+Functional scope of source:
+- F6 spawns the next component.
+- F7 spawns all eight components.
+- Spawned items have colliders, Rigidbody physics, MSCLoader pickup tagging, and textured Unity Standard materials.
+- The current plugin does not yet register the components as MscModApi bolt-installable Satsuma parts and does not change original vehicle simulation values.
+
+Build script correction: auto-detection now checks <game>\mysummercar_Data\Managed before Mods\References, because current MSCLoader core assembly is referenced from the game Managed directory.
+
+GitHub Actions build path added:
+- Workflow: .github/workflows/build.yml
+- Hosted Windows runner uses Microsoft's setup-msbuild action.
+- .NET Framework 3.5 reference assemblies are restored from NuGet.
+- The workflow requires the user's own UnityEngine.dll and MSCLoader.dll in References/.
+- This workflow has been authored but has not yet been executed against the user's private repository or exact game assemblies.

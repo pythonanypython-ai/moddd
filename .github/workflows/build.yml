@@ -1,0 +1,89 @@
+name: Build MSC Part Expansion
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Check private game references
+        shell: pwsh
+        run: |
+          $required = @(
+            'References/UnityEngine.dll',
+            'References/MSCLoader.dll'
+          )
+          $missing = @($required | Where-Object { -not (Test-Path $_) })
+          if ($missing.Count -gt 0) {
+            Write-Host 'The following reference files are missing:' -ForegroundColor Red
+            $missing | ForEach-Object { Write-Host " - $_" -ForegroundColor Red }
+            throw 'Add the two reference DLLs from your own game/MSCLoader installation to the private repository folder References/.'
+          }
+
+      - name: Prepare reference paths
+        shell: pwsh
+        run: |
+          $workspace = $env:GITHUB_WORKSPACE
+          $gameDir = Join-Path $env:RUNNER_TEMP 'MSC-Game-Reference'
+          $managedDir = Join-Path $gameDir 'mysummercar_Data/Managed'
+          New-Item -ItemType Directory -Force -Path $managedDir | Out-Null
+          Copy-Item 'References/UnityEngine.dll' (Join-Path $managedDir 'UnityEngine.dll') -Force
+          'MSC_GAME_DIR=' + $gameDir | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          'MSC_REFS_DIR=' + (Join-Path $workspace 'References') | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Restore .NET Framework reference assemblies
+        shell: pwsh
+        run: msbuild .\MSCPartExpansion.csproj /t:Restore /p:RestoreIgnoreFailedSources=true /nologo
+
+      - name: Compile mod DLL
+        shell: pwsh
+        run: >-
+          msbuild .\MSCPartExpansion.csproj /t:Rebuild
+          /p:Configuration=Release
+          "/p:MSC_GAME_DIR=$env:MSC_GAME_DIR"
+          "/p:MSC_REFS_DIR=$env:MSC_REFS_DIR"
+          /nologo
+
+      - name: Create install package
+        shell: pwsh
+        run: |
+          $dll = 'bin/Release/MSCPartExpansion.dll'
+          if (-not (Test-Path $dll)) { throw "Build output not found: $dll" }
+
+          $release = 'Release'
+          $mods = Join-Path $release 'Mods'
+          $assets = Join-Path $mods 'Assets/MSCPartExpansion'
+          if (Test-Path $release) { Remove-Item $release -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $assets | Out-Null
+
+          Copy-Item $dll (Join-Path $mods 'MSCPartExpansion.dll') -Force
+          Copy-Item 'Assets/MSCPartExpansion/Parts' $assets -Recurse -Force
+          Copy-Item 'Assets/MSCPartExpansion/Textures' $assets -Recurse -Force
+          Copy-Item 'INSTALL.txt' $release -Force
+
+          $zip = 'MSCPartExpansion_v0.3.0_Install.zip'
+          if (Test-Path $zip) { Remove-Item $zip -Force }
+          Compress-Archive -Path (Join-Path $release '*') -DestinationPath $zip -CompressionLevel Optimal
+
+      - name: Upload compiled DLL and install ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: MSCPartExpansion-v0.3.0
+          path: |
+            bin/Release/MSCPartExpansion.dll
+            MSCPartExpansion_v0.3.0_Install.zip
+          if-no-files-found: error

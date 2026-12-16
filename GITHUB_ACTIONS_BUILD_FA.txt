@@ -1,0 +1,27 @@
+راهنمای سریع Build با GitHub Actions
+
+پیش‌نیاز:
+- حساب GitHub
+- یک مخزن Private
+- دو فایل مرجع UnityEngine.dll و MSCLoader.dll از نصب شخصی بازی و مودلودر
+
+ساختار مورد انتظار:
+MSCPartExpansion/
+  .github/workflows/build.yml
+  References/UnityEngine.dll
+  References/MSCLoader.dll
+  MSCPartExpansion.csproj
+  Source/...
+  Assets/...
+
+مراحل:
+1. مخزن Private ایجاد کنید.
+2. محتوای کامل پروژه را Push کنید.
+3. در Actions گزینه Build MSC Part Expansion را اجرا کنید.
+4. پس از موفقیت، Artifact با نام MSCPartExpansion-v0.3.0 را دانلود کنید.
+
+نکات:
+- مخزن را Public نکنید؛ DLLهای مرجع بازی را عمومی منتشر نکنید.
+- کل پوشه بازی را به GitHub آپلود نکنید.
+- این workflow از MSBuild روی Runner ویندوزی GitHub استفاده می‌کند.
+- Build موفق هنوز به معنی تست موفق داخل بازی نیست.

@@ -1,0 +1,15 @@
+Build status:
+- Source and original 3D assets are included.
+- The 12-material library has been upgraded to 1024x1024 PBR maps.
+- A compiled MSCPartExpansion.dll is not included because this build environment does not contain a C# compiler or the user's local My Summer Car/MSCLoader reference assemblies.
+- Do not rename a text file to .dll; that would not be a valid mod assembly.
+
+Texture v0.2.0:
+- Albedo, tangent normal, roughness, height, and metallic/smoothness PNG maps are included for all 12 materials.
+- The runtime code loads albedo + normal + metallic/smoothness into Unity Standard Shader.
+- Preview/PBR_materials_v0.2.png is a material-ball approximation, not an in-game screenshot.
+
+Gameplay scope:
+- The eight parts remain physical, pickable props.
+- Bolts/triggers and connection to Satsuma engine, suspension, or brake systems are not yet implemented.
+- Final rendering depends on in-game lighting, Unity shader version, and UV scale; test in the target game version before public release.

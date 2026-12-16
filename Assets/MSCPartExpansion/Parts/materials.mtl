@@ -1,0 +1,168 @@
+newmtl aluminum
+Ka 0.0 0.0 0.0
+Kd 0.6510 0.6824 0.7059
+Ks 0.32 0.32 0.32
+Ns 124.2
+d 1.0
+illum 2
+Pm 0.960
+Pr 0.310
+map_Kd ../Textures/aluminum.png
+map_Bump ../Textures/aluminum_normal.png
+map_Pr ../Textures/aluminum_roughness.png
+map_Pm ../Textures/aluminum_metallicgloss.png
+
+newmtl cast_aluminum
+Ka 0.0 0.0 0.0
+Kd 0.4667 0.5098 0.5373
+Ks 0.32 0.32 0.32
+Ns 84.6
+d 1.0
+illum 2
+Pm 0.880
+Pr 0.530
+map_Kd ../Textures/cast_aluminum.png
+map_Bump ../Textures/cast_aluminum_normal.png
+map_Pr ../Textures/cast_aluminum_roughness.png
+map_Pm ../Textures/cast_aluminum_metallicgloss.png
+
+newmtl steel
+Ka 0.0 0.0 0.0
+Kd 0.3569 0.3961 0.4235
+Ks 0.32 0.32 0.32
+Ns 127.8
+d 1.0
+illum 2
+Pm 0.960
+Pr 0.290
+map_Kd ../Textures/steel.png
+map_Bump ../Textures/steel_normal.png
+map_Pr ../Textures/steel_roughness.png
+map_Pm ../Textures/steel_metallicgloss.png
+
+newmtl black_rubber
+Ka 0.0 0.0 0.0
+Kd 0.0980 0.1098 0.1176
+Ks 0.32 0.32 0.32
+Ns 21.6
+d 1.0
+illum 2
+Pm 0.000
+Pr 0.880
+map_Kd ../Textures/black_rubber.png
+map_Bump ../Textures/black_rubber_normal.png
+map_Pr ../Textures/black_rubber_roughness.png
+map_Pm ../Textures/black_rubber_metallicgloss.png
+
+newmtl red_coat
+Ka 0.0 0.0 0.0
+Kd 0.5922 0.0863 0.1137
+Ks 0.32 0.32 0.32
+Ns 135.0
+d 1.0
+illum 2
+Pm 0.100
+Pr 0.250
+map_Kd ../Textures/red_coat.png
+map_Bump ../Textures/red_coat_normal.png
+map_Pr ../Textures/red_coat_roughness.png
+map_Pm ../Textures/red_coat_metallicgloss.png
+
+newmtl copper
+Ka 0.0 0.0 0.0
+Kd 0.6706 0.3686 0.2235
+Ks 0.32 0.32 0.32
+Ns 118.8
+d 1.0
+illum 2
+Pm 0.920
+Pr 0.340
+map_Kd ../Textures/copper.png
+map_Bump ../Textures/copper_normal.png
+map_Pr ../Textures/copper_roughness.png
+map_Pm ../Textures/copper_metallicgloss.png
+
+newmtl black_plastic
+Ka 0.0 0.0 0.0
+Kd 0.1137 0.1294 0.1412
+Ks 0.32 0.32 0.32
+Ns 43.2
+d 1.0
+illum 2
+Pm 0.020
+Pr 0.760
+map_Kd ../Textures/black_plastic.png
+map_Bump ../Textures/black_plastic_normal.png
+map_Pr ../Textures/black_plastic_roughness.png
+map_Pm ../Textures/black_plastic_metallicgloss.png
+
+newmtl brass
+Ka 0.0 0.0 0.0
+Kd 0.7255 0.5686 0.2627
+Ks 0.32 0.32 0.32
+Ns 129.6
+d 1.0
+illum 2
+Pm 0.900
+Pr 0.280
+map_Kd ../Textures/brass.png
+map_Bump ../Textures/brass_normal.png
+map_Pr ../Textures/brass_roughness.png
+map_Pm ../Textures/brass_metallicgloss.png
+
+newmtl filter_media
+Ka 0.0 0.0 0.0
+Kd 0.3922 0.0706 0.1059
+Ks 0.32 0.32 0.32
+Ns 16.2
+d 1.0
+illum 2
+Pm 0.000
+Pr 0.910
+map_Kd ../Textures/filter_media.png
+map_Bump ../Textures/filter_media_normal.png
+map_Pr ../Textures/filter_media_roughness.png
+map_Pm ../Textures/filter_media_metallicgloss.png
+
+newmtl label_white
+Ka 0.0 0.0 0.0
+Kd 0.8784 0.8824 0.8510
+Ks 0.32 0.32 0.32
+Ns 82.8
+d 1.0
+illum 2
+Pm 0.000
+Pr 0.540
+map_Kd ../Textures/label_white.png
+map_Bump ../Textures/label_white_normal.png
+map_Pr ../Textures/label_white_roughness.png
+map_Pm ../Textures/label_white_metallicgloss.png
+
+newmtl carbon
+Ka 0.0 0.0 0.0
+Kd 0.0863 0.1020 0.1176
+Ks 0.32 0.32 0.32
+Ns 145.8
+d 1.0
+illum 2
+Pm 0.340
+Pr 0.190
+map_Kd ../Textures/carbon.png
+map_Bump ../Textures/carbon_normal.png
+map_Pr ../Textures/carbon_roughness.png
+map_Pm ../Textures/carbon_metallicgloss.png
+
+newmtl dark_slot
+Ka 0.0 0.0 0.0
+Kd 0.0314 0.0431 0.0510
+Ks 0.32 0.32 0.32
+Ns 32.4
+d 1.0
+illum 2
+Pm 0.020
+Pr 0.820
+map_Kd ../Textures/dark_slot.png
+map_Bump ../Textures/dark_slot_normal.png
+map_Pr ../Textures/dark_slot_roughness.png
+map_Pm ../Textures/dark_slot_metallicgloss.png
+

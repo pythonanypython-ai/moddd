@@ -1,0 +1,90 @@
+[
+  {
+    "id": "performance_air_filter",
+    "name": "Performance Air Filter",
+    "file": "Parts/performance_air_filter.obj",
+    "mass": 0.85,
+    "collider": [
+      0.4,
+      0.45,
+      0.4
+    ]
+  },
+  {
+    "id": "alternator_assembly",
+    "name": "Alternator Assembly",
+    "file": "Parts/alternator_assembly.obj",
+    "mass": 4.2,
+    "collider": [
+      0.34,
+      0.5,
+      0.34
+    ]
+  },
+  {
+    "id": "oil_cooler",
+    "name": "Oil Cooler",
+    "file": "Parts/oil_cooler.obj",
+    "mass": 1.8,
+    "collider": [
+      0.48,
+      0.38,
+      0.35
+    ]
+  },
+  {
+    "id": "coilover_suspension",
+    "name": "Coilover Suspension",
+    "file": "Parts/coilover_suspension.obj",
+    "mass": 3.8,
+    "collider": [
+      0.3,
+      0.85,
+      0.3
+    ]
+  },
+  {
+    "id": "stainless_exhaust_header",
+    "name": "Stainless Exhaust Header",
+    "file": "Parts/stainless_exhaust_header.obj",
+    "mass": 4.4,
+    "collider": [
+      0.45,
+      0.9,
+      0.3
+    ]
+  },
+  {
+    "id": "performance_radiator",
+    "name": "Performance Radiator",
+    "file": "Parts/performance_radiator.obj",
+    "mass": 3.1,
+    "collider": [
+      0.58,
+      0.55,
+      0.27
+    ]
+  },
+  {
+    "id": "performance_battery",
+    "name": "Performance Battery",
+    "file": "Parts/performance_battery.obj",
+    "mass": 10.5,
+    "collider": [
+      0.42,
+      0.34,
+      0.32
+    ]
+  },
+  {
+    "id": "ventilated_brake_assembly",
+    "name": "Ventilated Brake Assembly",
+    "file": "Parts/ventilated_brake_assembly.obj",
+    "mass": 5.6,
+    "collider": [
+      0.48,
+      0.45,
+      0.42
+    ]
+  }
+]
